@@ -1,0 +1,12 @@
+[package]
+name = "samay-nucleo"
+version = "0.1.0"
+edition = "2021"
+description = "Reglas de Pausa, sin nada propio de un sistema operativo"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+chrono = { version = "0.4", default-features = false, features = ["serde", "clock", "std"] }
+
+[dev-dependencies]
+serde_json = "1"

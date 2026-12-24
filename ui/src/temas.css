@@ -1,0 +1,88 @@
+/* Cada tema cambia variables y unos pocos detalles de forma. Los colores de los gráficos están validados sobre su fondo. */
+[data-tema=clasico] {
+  --fondo: #f0f0f0; --banda: #dcdad5; --tinta: #1a1a1a; --texto: #2b2b2b; --tenue: #555555; --linea: #a0a0a0;
+  --u0: #0078d7; --u1: #b87400; --u2: #8a4bb8; --boton: #0068bd; --boton-texto: #ffffff; --radio: 0px;
+  --titulo: "Jersey 15", "Segoe UI", sans-serif; --aviso-fondo: #f0f0f0; --aviso-texto: #2b2b2b; --aviso-fuerte: #1a1a1a; --aviso-tenue: #555555; --aviso-boton: #dcdad5; color-scheme: light;
+}
+[data-tema=terminal] {
+  --fondo: #050805; --banda: #0e1a0d; --tinta: #7dff6a; --texto: #6fe05c; --tenue: #4fc044; --linea: #245a20;
+  --u0: #2f9e2f; --u1: #2a9fc0; --u2: #c98a10; --boton: #6fe05c; --boton-texto: #050805; --radio: 0px;
+  --titulo: "VT323", Consolas, monospace; --cuerpo: "VT323", Consolas, monospace; --aviso-fondo: #050805; --aviso-texto: #6fe05c; --aviso-fuerte: #7dff6a; --aviso-tenue: #4fc044; --aviso-boton: #0e1a0d; color-scheme: dark;
+}
+[data-tema=papel] {
+  --fondo: #fde8d3; --banda: #f7d8bb; --tinta: #4a2c2a; --texto: #5a3a37; --tenue: #7a5650; --linea: #c9a48c;
+  --u0: #00908a; --u1: #c8641a; --u2: #5b6fd6; --boton: #4a2c2a; --boton-texto: #ffffff; --radio: 5px;
+  --aviso-fondo: #fde8d3; --aviso-texto: #5a3a37; --aviso-fuerte: #4a2c2a; --aviso-tenue: #7a5650; --aviso-boton: #f7d8bb; color-scheme: light;
+}
+[data-tema=dulce] {
+  --fondo: #fff4f9; --banda: #ffdcea; --tinta: #4a2238; --texto: #5e3049; --tenue: #8a4a6c; --linea: #e3a3c1;
+  --u0: #c9447f; --u1: #a87400; --u2: #5f74d6; --boton: #b83a72; --boton-texto: #ffffff; --radio: 6px;
+  --titulo: "Jersey 15", "Segoe UI", sans-serif; --aviso-fondo: #fff4f9; --aviso-texto: #5e3049; --aviso-fuerte: #4a2238; --aviso-tenue: #8a4a6c; --aviso-boton: #ffdcea; color-scheme: light;
+}
+
+/* Fondos, y la hoja como una ventana apoyada encima */
+:root:is([data-tema=clasico], [data-tema=papel], [data-tema=dulce]) body[data-vista=panel] { min-height: 100vh; padding: 1.2rem; }
+[data-tema=clasico] body[data-vista=panel] { background: repeating-linear-gradient(#dfe6ea 0 3px, #eef2f3 3px 6px); }
+[data-tema=papel] body[data-vista=panel] { background: #d3e2fc; background-image: linear-gradient(#fff 2px, transparent 2px), linear-gradient(90deg, #fff 2px, transparent 2px); background-size: 42px 42px; }
+[data-tema=dulce] body[data-vista=panel] { background: #e6dcfb url("./estrellas.svg") 0 0 / 240px 240px; image-rendering: pixelated; }
+[data-tema=terminal] body[data-vista=panel] { min-height: 100vh; background: repeating-linear-gradient(#050805 0 3px, #081008 3px 4px); }
+
+:is([data-tema=clasico], [data-tema=papel], [data-tema=dulce]) #raiz { max-width: 1000px; margin: 0 auto; background: var(--fondo); border: 2px solid var(--tinta); }
+[data-tema=clasico] #raiz { box-shadow: inset -2px -2px #a0a0a0, inset 2px 2px #fff; }
+[data-tema=papel] #raiz { border-radius: 6px; }
+[data-tema=dulce] #raiz { border: 3px solid #4a2238; border-radius: 10px; box-shadow: 6px 6px 0 #c9b3ee; }
+[data-vista=aviso] #raiz { max-width: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+
+/* Barra superior como barra de título */
+[data-tema=clasico] .barra { background: #0068bd; border-bottom: 2px solid #1a1a1a; margin: 2px 2px 0; padding: .5rem 1.2rem; position: static; }
+[data-tema=clasico] .barra .marca { color: #fff; } [data-tema=clasico] .barra nav button { color: #fff; } [data-tema=clasico] .barra nav button:hover { background: #00508f; }
+[data-tema=clasico] .barra nav [aria-current] { background: #f0f0f0; color: #1a1a1a; }
+[data-tema=papel] .barra { background: #66bdb4; border-bottom: 2px solid var(--tinta); border-radius: 4px 4px 0 0; padding: .6rem 1.2rem; position: static; }
+[data-tema=papel] .barra nav button:hover { background: #82cbc3; } [data-tema=papel] .barra nav [aria-current] { background: var(--fondo); outline: 2px solid var(--tinta); }
+[data-tema=dulce] .barra { background: #ffc4da; border-bottom: 3px solid var(--tinta); border-radius: 7px 7px 0 0; padding: .6rem 1.2rem; position: static; }
+[data-tema=dulce] .barra .marca::before { content: ""; display: inline-block; width: 20px; height: 18px; margin-right: .5rem; vertical-align: -2px; background: url("./corazon.svg") center / contain no-repeat; }
+[data-tema=dulce] .barra nav button:hover { background: #ffd6e6; } [data-tema=dulce] .barra nav [aria-current] { background: #fff4f9; }
+
+/* Botones y campos con relieve de píxel */
+:is([data-tema=clasico], [data-tema=papel], [data-tema=dulce]) :is(.hoja, .aviso-cuerpo) button:not(.suave, .solapas button, .indice button, .grupo button) { border: 2px solid var(--tinta); }
+[data-tema=clasico] :is(.hoja, .aviso-cuerpo) button:not(.suave, .solapas button, .indice button, .grupo button) { box-shadow: inset -2px -2px rgb(0 0 0 / .22), inset 2px 2px rgb(255 255 255 / .55); }
+[data-tema=clasico] .hoja button:not(.suave):active { box-shadow: inset 2px 2px rgb(0 0 0 / .25); }
+[data-tema=dulce] :is(.hoja, .aviso-cuerpo) button:not(.suave, .solapas button, .indice button, .grupo button) { box-shadow: inset 0 -4px rgb(120 30 80 / .16); }
+:is([data-tema=clasico], [data-tema=papel], [data-tema=dulce]) :is(.tarjeta, .estado-caja, .medidor-barra, .cinta, .confirmar, pre) { border: 2px solid var(--tinta); }
+[data-tema=clasico] :is(input:not([type=checkbox], [type=radio]), select) { background: #fff; border: 2px solid #1a1a1a; }
+:is([data-tema=papel], [data-tema=dulce]) :is(input:not([type=checkbox], [type=radio]), select) { background: #fff; border: 2px solid var(--tinta); }
+[data-tema=papel] h1, [data-tema=papel] .marca { font-weight: 800; }
+:is([data-tema=clasico], [data-tema=dulce]) :is(h1, h2, .marca, .grande) { letter-spacing: .01em; font-weight: 500; } [data-tema=clasico] :is(h1, .hoja h2, .marca, .grande, .cifras dd) { font-weight: 400; }
+:is([data-tema=clasico], [data-tema=dulce]) .hoja h1 { font-size: 2.6rem; } :is([data-tema=clasico], [data-tema=dulce]) .hoja :is(h2, .grande) { font-size: 1.6rem; } :is([data-tema=clasico], [data-tema=dulce]) :is(.marca, .cifras dd, .equivale b) { font-size: 1.8rem; }
+
+/* Terminal: letra más grande, sin cajas rellenas, selección invertida */
+[data-tema=terminal] body[data-vista=panel] { font-size: 20px; line-height: 1.3; } [data-tema=terminal] :is(small, summary, table, .leyenda .detalle, .marca-eje b, .etiquetas, .etiquetas span, .globo) { font-size: 17px; }
+[data-tema=terminal] :is(h1, h2, .marca, .grande, .cifras dd, .equivale b) { font-weight: 400; letter-spacing: .02em; } [data-tema=terminal] .hoja h1 { font-size: 2.7rem; line-height: 1.05; } [data-tema=terminal] .hoja h2 { font-size: 1.6rem; }
+[data-tema=terminal] .hoja h2::before { content: "> "; color: var(--tenue); }
+[data-tema=terminal] .barra { border-bottom: 1px dashed var(--tenue); }
+[data-tema=terminal] :is(.barra nav [aria-current], .indice [aria-current], .grupo [aria-pressed=true], .solapas [aria-selected=true]) { background: var(--boton); color: var(--boton-texto); box-shadow: none; font-weight: 400; }
+[data-tema=terminal] .hoja button:not(.suave, .fuerte, .solapas button, .indice button, .grupo button) { background: none; border: 1px solid var(--tenue); } [data-tema=terminal] .hoja button:hover:not(.fuerte, [aria-current], [aria-pressed=true], [aria-selected=true]) { background: #16300f; }
+[data-tema=terminal] :is(.tarjeta, .estado-caja, .medidor-barra) { background: none; border: 1px solid var(--linea); }
+[data-tema=terminal] .u1 { background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgb(5 8 5 / .55) 4px 6px); } [data-tema=terminal] .u2 { background-image: repeating-linear-gradient(90deg, transparent 0 3px, rgb(5 8 5 / .55) 3px 5px); }
+[data-tema=clasico] .medidor-barra span, [data-tema=papel] .medidor-barra span { background: repeating-linear-gradient(90deg, var(--u0) 0 14px, transparent 14px 17px); }
+
+/* Aviso: la barra de título de cada tema */
+:is([data-tema=clasico], [data-tema=papel], [data-tema=dulce]) .aviso { border: 2px solid var(--tinta); }
+[data-tema=clasico] .aviso > header { background: #0068bd; color: #fff; padding-left: 10px; border-bottom: 2px solid #1a1a1a; }
+[data-tema=papel] .aviso > header { background: #66bdb4; color: #4a2c2a; padding-left: 10px; border-bottom: 2px solid var(--tinta); }
+[data-tema=dulce] .aviso > header { background: #ffc4da; color: #4a2238; padding-left: 10px; border-bottom: 2px solid var(--tinta); font-family: "Pixelify Sans Variable"; }
+[data-tema=clasico] .aviso > header button, [data-tema=papel] .aviso > header button, [data-tema=dulce] .aviso > header button { background: var(--fondo); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 0; height: 21px; line-height: .8; }
+:is([data-tema=clasico], [data-tema=papel], [data-tema=dulce]) .aviso-cuerpo { padding: 9px 12px 11px; } :is([data-tema=clasico], [data-tema=papel], [data-tema=dulce]) .aviso-cuerpo button { padding: 5px 9px; }
+[data-tema=clasico] .aviso-cuerpo button.fuerte, [data-tema=dulce] .aviso-cuerpo button.fuerte, [data-tema=papel] .aviso-cuerpo button.fuerte { background: var(--boton); color: var(--boton-texto); }
+[data-tema=clasico] .aviso h1 { font-size: 24px; line-height: 1.1; } [data-tema=dulce] .aviso h1 { font-size: 24px; line-height: 1.1; }
+[data-tema=terminal] .aviso { border: 1px solid var(--tenue); font-size: 17px; line-height: 1.12; } [data-tema=terminal] .aviso h1 { font-size: 25px; line-height: 1.05; }
+[data-tema=terminal] .aviso > header { border-bottom: 1px dashed var(--tenue); font-size: 16px; } [data-tema=terminal] .dato { font-size: 16px; } [data-tema=terminal] .aviso-cuerpo { padding-top: 8px; } [data-tema=terminal] .aviso-cuerpo button { font-size: 17px; padding: 6px 9px; } [data-tema=terminal] .aviso-cuerpo button:not(.fuerte, .suave) { border: 1px solid var(--tenue); }
+
+/* Muestra de cada tema en el selector */
+.muestra { flex: 0 0 100%; height: 74px; display: flex; align-items: flex-end; gap: 5px; padding: 8px 10px; position: relative; overflow: hidden; background: var(--fondo); border: 2px solid var(--tinta); border-radius: var(--radio); }
+.muestra[data-tema=samay] { --fondo: #fff; --tinta: #23305c; --u0: #4a72d6; --u1: #cc8a00; --u2: #c2478b; --radio: 8px; --titulo: "Bricolage Grotesque Variable", sans-serif; --barra-m: #23305c; }
+.muestra[data-tema=papel] { --titulo: "Bricolage Grotesque Variable", sans-serif; --barra-m: #66bdb4; } .muestra[data-tema=clasico] { --barra-m: #0068bd; } .muestra[data-tema=dulce] { --barra-m: #ffc4da; } .muestra[data-tema=terminal] { --barra-m: #0e1a0d; }
+.muestra > i { position: absolute; inset: 0 0 auto; height: 15px; background: var(--barra-m); border-bottom: 2px solid var(--tinta); }
+.tarjeta .muestra b { font: 600 1.7rem/1 var(--titulo); color: var(--tinta); margin-right: auto; } .muestra em { width: 13px; background: var(--u0); height: 34px; } .muestra em:nth-of-type(2) { background: var(--u1); height: 22px; } .muestra em:nth-of-type(3) { background: var(--u2); height: 28px; }
+[data-tema=dulce] .marca { font-family: "Pixelify Sans Variable"; font-size: 1.45rem; }
+[data-tema=dulce] body[data-vista=panel] { padding: 2rem; }
