@@ -8,6 +8,14 @@ No bloquea nada, no pide cuenta y no usa internet. *Samay* significa «descansar
 
 ![Los temas Clásico, Terminal, Papel y Dulce, con datos de ejemplo](docs/temas.png)
 
+## Descargar
+
+### [⬇ Descargar Samay para Windows](https://github.com/hno-organizacion/Samay/releases/latest/download/Instalar-Samay.exe)
+
+Abrí `Instalar-Samay.exe` cuando termine. No hace falta ser administrador.
+
+El instalador todavía no tiene firma digital, así que Windows puede mostrar una advertencia. Si lo bajaste de este repositorio, elegí **Más información → Ejecutar de todas formas**. También podés ver [todas las versiones](https://github.com/hno-organizacion/Samay/releases).
+
 ## Qué hace
 
 - **Detecta el doomscrolling** en YouTube Shorts, Instagram, Facebook, X y TikTok, desde el navegador.
@@ -31,7 +39,7 @@ Todo queda cifrado en tu computadora, con tu cuenta de Windows. Podés borrarlo 
 
 ## Cómo probarla
 
-1. Instalá y abrí Samay. Como el instalador no tiene firma digital, Windows puede mostrar una advertencia.
+1. [Descargá](#descargar), instalá y abrí Samay.
 2. Entrá en **Ajustes → Probar** y activá **Tiempos cortos**. Así avisa a los 15 o 30 segundos.
 3. Abrí una de las redes en el navegador y bajá con la rueda, la flecha abajo o AvPág. El espacio también cuenta, salvo en los videos, donde es pausa.
 4. Si no avisa, mirá **Qué está detectando** en esa misma pantalla. Esa información sirve para reportar el problema.
